@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UK ranks last among G7 economies on total investment</title>
+  <style>
+    :root {
+      --br-blue: #2161ff;
+      --br-navy: #000032;
+      --br-black: #111111;
+      --text-grey: #5b5f69;
+      --grid-grey: #d9dde6;
+      --muted-blue: #dce7ff;
+      --paper: #ffffff;
+      --plot-left: 12rem;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      width: 100%;
+      margin: 0;
+      overflow-x: hidden;
+      background: var(--paper);
+      color: var(--br-black);
+      font-family: "FS Elliot", "Helvetica Neue", Arial, sans-serif;
+    }
+
+    .chart-page {
+      width: 100%;
+      max-width: 1800px;
+      margin: 0 auto;
+      padding: 3.1rem 4.5rem 1.2rem;
+    }
+
+    h1 {
+      margin: 0;
+      max-width: 84rem;
+      font-size: 2.75rem;
+      line-height: 1.05;
+      font-weight: 800;
+      overflow-wrap: break-word;
+    }
+
+    .subhead {
+      margin: 0.72rem 0 1.25rem;
+      font-size: 1.35rem;
+      line-height: 1.22;
+      color: var(--br-black);
+    }
+
+    .scale {
+      display: grid;
+      grid-template-columns: var(--plot-left) 1fr;
+      min-width: 0;
+      margin-bottom: 0.48rem;
+      color: var(--text-grey);
+      font-size: 0.95rem;
+    }
+
+    .ticks {
+      position: relative;
+      min-width: 0;
+      height: 1.1rem;
+    }
+
+    .tick-label {
+      position: absolute;
+      top: 0;
+      translate: -50% 0;
+      white-space: nowrap;
+    }
+
+    .tick-label:first-child {
+      translate: 0 0;
+    }
+
+    .tick-label:last-child {
+      translate: -100% 0;
+    }
+
+    .chart {
+      position: relative;
+      display: grid;
+      grid-template-columns: var(--plot-left) 1fr;
+      min-width: 0;
+      row-gap: 0.68rem;
+    }
+
+    .grid {
+      position: absolute;
+      inset: 0 0 0 var(--plot-left);
+      pointer-events: none;
+    }
+
+    .grid-line {
+      position: absolute;
+      top: -0.2rem;
+      bottom: -0.2rem;
+      width: 1px;
+      background: var(--grid-grey);
+    }
+
+    .average-line {
+      position: absolute;
+      top: -0.25rem;
+      bottom: -0.1rem;
+      width: 0;
+      border-left: 2px dashed var(--br-navy);
+    }
+
+    .average-label {
+      position: absolute;
+      top: calc(100% + 0.3rem);
+      translate: 0 0;
+      color: var(--br-navy);
+      font-size: 0.9rem;
+      white-space: nowrap;
+    }
+
+    .label {
+      position: relative;
+      z-index: 2;
+      align-self: center;
+      padding-right: 1.15rem;
+      color: var(--br-navy);
+      font-size: 1.05rem;
+      line-height: 1.05;
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .label.highlight-uk {
+      color: var(--br-blue);
+      font-weight: 800;
+    }
+
+    .label.oecd {
+      font-weight: 800;
+    }
+
+    .bar-shell {
+      position: relative;
+      z-index: 1;
+      min-width: 0;
+      height: 1.72rem;
+      display: flex;
+      align-items: stretch;
+    }
+
+    .bar {
+      position: relative;
+      min-width: 2px;
+      background: var(--muted-blue);
+    }
+
+    .bar.highlight-uk {
+      background: var(--br-blue);
+    }
+
+    .value {
+      position: absolute;
+      right: 0.58rem;
+      top: 50%;
+      translate: 0 -50%;
+      color: var(--br-navy);
+      font-size: 0.98rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .bar.highlight-uk .value {
+      color: #ffffff;
+    }
+
+    .footer {
+      display: block;
+      margin-top: 2.8rem;
+    }
+
+    .notes {
+      max-width: 78rem;
+      color: var(--text-grey);
+    }
+
+    .note {
+      margin: 0;
+      font-size: 0.95rem;
+      line-height: 1.28;
+      font-style: italic;
+    }
+
+    .source {
+      margin: 0.72rem 0 0;
+      font-size: 0.9rem;
+      line-height: 1.25;
+      overflow-wrap: break-word;
+    }
+
+    .logos {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      padding-bottom: 0.05rem;
+    }
+
+    .cbp-logo {
+      width: 14rem;
+      height: auto;
+      display: block;
+    }
+
+    .brm-logo {
+      width: 12.5rem;
+      height: auto;
+      display: block;
+    }
+
+    @media (max-width: 1100px) {
+      .chart-page {
+        padding: 2.4rem 2.4rem 1.2rem;
+      }
+
+      h1 {
+        font-size: 2.25rem;
+      }
+
+      .subhead {
+        font-size: 1.1rem;
+      }
+
+      :root {
+        --plot-left: 10.4rem;
+      }
+
+      .footer {
+        margin-top: 2.8rem;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .chart-page {
+        width: min(100%, 390px);
+        max-width: 390px;
+        margin: 0;
+        padding: 1.35rem 0.85rem 0.9rem;
+      }
+
+      h1 {
+        max-width: 26rem;
+        font-size: 1.58rem;
+      }
+
+      .subhead {
+        margin-top: 0.6rem;
+        font-size: 0.86rem;
+      }
+
+      :root {
+        --plot-left: 0rem;
+      }
+
+      .scale {
+        display: block;
+        margin-top: 0.85rem;
+        margin-bottom: 0.55rem;
+        font-size: 0.68rem;
+      }
+
+      .scale > div:first-child {
+        display: none;
+      }
+
+      .ticks {
+        height: 1rem;
+      }
+
+      .tick-label {
+        display: none;
+      }
+
+      .tick-label.mobile-major {
+        display: block;
+      }
+
+      .chart {
+        display: grid;
+        grid-template-columns: 1fr;
+        row-gap: 0.2rem;
+      }
+
+      .grid {
+        display: none;
+      }
+
+      .label {
+        align-self: end;
+        padding-right: 0;
+        padding-top: 0.18rem;
+        font-size: 0.72rem;
+        line-height: 1.05;
+        text-align: left;
+        white-space: normal;
+      }
+
+      .bar-shell {
+        height: 1.12rem;
+        margin-bottom: 0.08rem;
+      }
+
+      .value {
+        right: 0.34rem;
+        font-size: 0.68rem;
+      }
+
+      .average-label {
+        top: calc(100% + 0.22rem);
+        font-size: 0.66rem;
+      }
+
+      .footer {
+        display: block;
+        margin-top: 1.25rem;
+      }
+
+      .note {
+        font-size: 0.72rem;
+      }
+
+      .source {
+        font-size: 0.68rem;
+      }
+
+    }
+  </style>
+</head>
+<body>
+  <main class="chart-page" aria-labelledby="chart-title">
+    <h1 id="chart-title">UK ranks last among G7 economies on total investment</h1>
+    <p class="subhead">Total gross fixed capital formation as a share of GDP (2015 to 2023 average)</p>
+
+    <div class="scale" aria-hidden="true">
+      <div></div>
+      <div class="ticks" id="ticks"></div>
+    </div>
+
+    <section class="chart" id="chart" aria-label="Total gross fixed capital formation as a share of GDP"></section>
+
+    <footer class="footer">
+      <div class="notes">
+        <p class="note">G7 average is the mean of the seven G7 economies; OECD average is the simple mean across 37 OECD members (Iceland excluded for data availability)</p>
+        <p class="source">Source: OECD national accounts (total economy GFCF, sector S1, asset N11G) via OECD gfcf_sector dataset.</p>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    const data = [
+      { country: "Japan", value: 25.4 },
+      { country: "Canada", value: 23.1 },
+      { country: "OECD average", value: 22.5, isOecd: true },
+      { country: "France", value: 22.2 },
+      { country: "United States", value: 21.2 },
+      { country: "Germany", value: 20.8 },
+      { country: "Italy", value: 19.1 },
+      { country: "United Kingdom", value: 18.6, isUk: true }
+    ];
+
+    const max = 27;
+    const g7Average = data
+      .filter((item) => !item.isOecd)
+      .reduce((total, item, _index, items) => total + item.value / items.length, 0);
+    const gridTicks = Array.from({ length: 28 }, (_, index) => index);
+    const labelTicks = [0, 5, 10, 15, 20, 27];
+    const mobileLabelTicks = new Set([0, 10, 20, 27]);
+    const ticksEl = document.querySelector("#ticks");
+    const chartEl = document.querySelector("#chart");
+
+    function pct(value) {
+      return `${(value / max) * 100}%`;
+    }
+
+    for (const tick of labelTicks) {
+      const tickLabel = document.createElement("span");
+      tickLabel.className = mobileLabelTicks.has(tick) ? "tick-label mobile-major" : "tick-label";
+      tickLabel.style.left = pct(tick);
+      tickLabel.textContent = `${tick.toFixed(1)}%`;
+      ticksEl.append(tickLabel);
+    }
+
+    const grid = document.createElement("div");
+    grid.className = "grid";
+    for (const tick of gridTicks) {
+      const line = document.createElement("div");
+      line.className = "grid-line";
+      line.style.left = pct(tick);
+      grid.append(line);
+    }
+
+    const averageLine = document.createElement("div");
+    averageLine.className = "average-line";
+    averageLine.style.left = pct(g7Average);
+    const averageLabel = document.createElement("span");
+    averageLabel.className = "average-label";
+    averageLabel.textContent = "G7 average";
+    averageLine.append(averageLabel);
+    grid.append(averageLine);
+    chartEl.append(grid);
+
+    for (const item of data) {
+      const label = document.createElement("div");
+      label.className = [
+        "label",
+        item.isUk ? "highlight-uk" : "",
+        item.isOecd ? "oecd" : ""
+      ].filter(Boolean).join(" ");
+      label.textContent = item.country;
+      chartEl.append(label);
+
+      const shell = document.createElement("div");
+      shell.className = "bar-shell";
+
+      const bar = document.createElement("div");
+      bar.className = item.isUk ? "bar highlight-uk" : "bar";
+      bar.style.width = pct(item.value);
+      bar.setAttribute("aria-label", `${item.country}: ${item.value.toFixed(1)}%`);
+
+      const value = document.createElement("span");
+      value.className = "value";
+      value.textContent = `${item.value.toFixed(1)}%`;
+
+      bar.append(value);
+      shell.append(bar);
+      chartEl.append(shell);
+    }
+
+    function reportChartHeight() {
+      const height = Math.ceil(document.documentElement.scrollHeight);
+      window.parent.postMessage({
+        type: "brm-chart-height",
+        slug: "total-investment-g7",
+        height
+      }, "*");
+    }
+
+    window.addEventListener("load", reportChartHeight);
+    window.addEventListener("resize", reportChartHeight);
+    if ("ResizeObserver" in window) {
+      new ResizeObserver(reportChartHeight).observe(document.body);
+    }
+    setTimeout(reportChartHeight, 100);
+  </script>
+</body>
+</html>
